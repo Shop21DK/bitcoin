@@ -145,11 +145,12 @@ reglerne, som giver ham flere nye mønter end alle andre tilsammen, fremfor at u
 \section{Genbrug af diskplads}\label{sec:reclaiming-disk-space}
 Når den seneste transaktion i en mønt er begravet under tilstrækkeligt mange blokke, kan de brugte transaktioner før den kasseres for at spare diskplads. For at muliggøre
 dette uden at ødelægge blokkens hash, hashes transaktionerne i et Merkle-træ \cite{merkle1980protocols, massias1999design, haber1997secure}, hvor kun roden inkluderes
-i blokkens hash. Gamle blokke kan derefter komprimeres ved at fjerne grenene fra træet. De indre hashes behøver ikke at blive gemt.\\
+i blokkens hash. Gamle blokke kan derefter komprimeres ved at fjerne grenene fra træet. De indre hashes behøver ikke at blive gemt.
 
-\vspace{1em}
+\begin{figure}[!t]
+\centering
 \input{tikz/7-reclaiming-disk-space.tikz}
-\vspace{1em}
+\end{figure}
 
 Et blokhoved uden transaktioner ville være omkring 80 bytes. Hvis vi antager, at blokke genereres hvert 10. minut, giver det 80 bytes * 6 * 24 * 365 = 4,2 MB om året. Med
 computersystemer, der som oftest sælges med 2 GB RAM i 2008, og med Moores lov, der forudser en aktuel vækst på 1,2 GB om året, burde lagring ikke være et problem, selv hvis
