@@ -8,7 +8,7 @@
 
 
 \begin{tikzpicture}[>=Triangle]
-\node at (0.5, 1) {Traditional model for privathed};
+\node at (0.5, 1) {Traditionel model for privatliv};
 \node (Identities) at (0, 0)  [box] {Identiteter};
 \node (Transactions) [box, right=of Identities] {Transaktioner};
 \node (TrustedThirdParty) [box, right=of Transactions] {Betroet\\Tredjepart};
@@ -25,7 +25,7 @@
 \bigskip
 
 \begin{tikzpicture}[>=Triangle]
-\node at (0.5, 1) {Ny model for privathed};
+\node at (0.5, 1) {Ny model for privatliv};
 \node (Identities) at (0, 0)  [box] {Identiteter};
 \node (Transactions) [box, right=of Identities] {Transaktioner};
 \node (Public) [box, right=of Transactions] {Offentlighed};
