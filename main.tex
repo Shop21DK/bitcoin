@@ -59,7 +59,7 @@ af angribende knudepunkter.
 
 \section{Transaktioner}\label{sec:transactions}
 Vi definerer en elektronisk mønt som en kæde af digitale signaturer. Hver ejer overfører mønten til den næste ved digitalt at signere en hash af den foregående transaktion samt
-den næste ejers offentlige nøgle og tilføje disse til slutningen af mønten. En betalingsmodtager kan bekræfte signaturerne for at bekræfte ejerskabskæden.
+den næste ejers offentlige nøgle og tilføje disse til slutningen af mønten. En betalingsmodtager kan verificere signaturerne for at bekræfte ejerskabskæden.
 
 %\vspace{1em}
 \input{tikz/2-transactions.tikz}
@@ -68,17 +68,17 @@ den næste ejers offentlige nøgle og tilføje disse til slutningen af mønten. 
 Problemet er selvfølgelig, at modtageren ikke kan bekræfte, at en af ejerne ikke har dobbeltforbrugt mønten. En almindelig løsning er at indføre en central, betroet myndighed,
 altså en møntudsteder, der kontrollerer hver transaktion for dobbeltforbrug. Efter hver transaktion skal mønten returneres til møntudstederen, som udsteder en ny mønt, og kun
 mønter udstedt direkte fra møntudstederen anses for ikke at være dobbeltforbrugt. Problemet med denne løsning er, at hele pengesystemets skæbne afhænger af ejeren af
-møntudstederen, da hver transaktion skal gå i gennem den, som i en bank.
+møntudstederen, da hver transaktion skal gå igennem den, som i en bank.
 
 Vi har brug for en metode, der kan give betalingsmodtageren sikkerhed for, at de tidligere ejere ikke har underskrevet nogen tidligere transaktioner. I vores tilfælde er den
 tidligste transaktion den, der tæller, så vi bekymrer os ikke om senere forsøg på dobbeltforbrug. Den eneste måde at bekræfte fraværet af en transaktion er ved at være opmærksom
-på alle transaktioner. I modellen med en møntudsteder, var møntudstederen opmærksom på alle transaktioner og besluttede, hvilken transaktion der ankom først. For at opnå dette
+på alle transaktioner. I modellen med en møntudsteder var møntudstederen opmærksom på alle transaktioner og besluttede, hvilken transaktion der ankom først. For at opnå dette
 uden en betroet part skal alle transaktioner offentliggøres \cite{dai1998money}, og vi har brug for et system, hvor deltagerne kan blive enige om en samlet historik over den
 rækkefølge, de blev modtaget i. Modtageren skal have bevis for, at størstedelen af knudepunkterne på tidspunktet for hver transaktion var enige om, at den transaktion blev
 modtaget først.
 
 \section{Tidsstempelserver}\label{sec:timestamp-server}
-Vi foreslår en løsning der starter med en tidsstempelserver. En tidsstempelserver fungerer ved at tage en hash af en blok af elementer, der skal tidsstemples, og offentliggøre
+Vi foreslår en løsning, der starter med en tidsstempelserver. En tidsstempelserver fungerer ved at tage en hash af en blok af elementer, der skal tidsstemples, og offentliggøre
 hashen bredt, f.eks. i en avis eller et Usenet-indlæg \cite{massias1999design, haber1991time, bayer1993improving, haber1997secure}. Tidsstemplet beviser, at dataene nødvendigvis
 må have eksisteret på det tidspunkt for at være kommet ind i hashen. Hvert tidsstempel inkluderer det foregående tidsstempel i sin hash og samlet danner de en kæde. Hvert
 yderligere tidsstempel forstærker de foregående. \\
@@ -99,8 +99,8 @@ igen. Da senere blokke kædes sammen efter den, vil arbejdet med at ændre blokk
 \input{tikz/4-proof-of-work.tikz}
 \vspace{1em}
 
-Bevis-for-arbejde løser også problemet med at bestemme repræsentation i flertalsbeslutninger. Hvis flertallet var baseret på \'en IP-adresse\', en stemme, kunne det undergraves
-af enhver, der er har adgang til mange IP'er. Bevis-for-arbejde er i bund og grund \'en beregningsenhed (CPU), \'en stemme. Flertalsbeslutningen er repræsenteret af den længste
+Bevis-for-arbejde løser også problemet med at bestemme repræsentation i flertalsbeslutninger. Hvis flertallet var baseret på \'en IP-adresse, en stemme, kunne det undergraves
+af enhver, der har adgang til mange IP'er. Bevis-for-arbejde er i bund og grund \'en beregningsenhed (CPU), \'en stemme. Flertalsbeslutningen er repræsenteret af den længste
 kæde, som har den største mængde bevis-for-arbejde investeret i sig. Hvis størstedelen af beregningskraft kontrolleres af ærlige knudepunkter, vil den ærlige kæde vokse hurtigst
 og overgå alle konkurrerende kæder. For at ændre en tidligere blok skal en angriber igen lave bevis-for-arbejde for blokken og alle blokke efter den og derefter indhente og overgå
 de ærlige knudepunkters arbejde. Vi vil senere vise, at sandsynligheden for, at en langsommere angriber indhenter det forsømte, mindskes eksponentielt, efterhånden som
@@ -121,17 +121,17 @@ Skridtene for at drive netværket er som følger:
 \end{enumerate}
 
 Knudepunkter anser altid den længste kæde for at være den korrekte og vil fortsætte med at udvide den. Hvis to knudepunkter sender forskellige versioner af den næste blok
-samtidigt, kan nogle knudepunkter modtage den ene eller den anden først. I så fald arbejder de på den første, de modtog, men gemmer den anden gren, i fald af, at den skulle
+samtidigt, kan nogle knudepunkter modtage den ene eller den anden først. I så fald arbejder de på den første, de modtog, men gemmer den anden gren, i tilfælde af, at den skulle
 blive længere. Afgørelsen af hvilken blok der bliver valgt sker, når det næste bevis-for-arbejde findes, og en gren bliver længere; de knudepunkter, der arbejdede på den anden
 gren, vil derefter skifte til den længste.
 
 Nye transaktionsudsendelser behøver ikke nødvendigvis at nå alle knudepunkter. Så længe de når mange knudepunkter, vil de snart blive inkluderet i en blok. Systemet kan også
-håndtere tabte meddelelser. Hvis et knudepunkt ikke modtager en blok, vil det anmode om den tabte blok, når det modtager den næste blok og indser, at den har misset en.
+håndtere tabte meddelelser. Hvis et knudepunkt ikke modtager en blok, vil det anmode om den tabte blok, når det modtager den næste blok og indser, at det mangler en.
 
 \section{Incitament}\label{sec:incentive}
 Ifølge konventionen er den første transaktion i en blok en særlig transaktion, der starter en ny mønt, som ejes af skaberen af blokken.
 Dette giver et incitament for knudepunkter til at støtte netværket, og det er en måde at distribuere mønter i omløb, da der ikke er en central myndighed til at udstede dem.
-Den konstante tilføjelse af en fast mængde nye mønter kan sammenlignes med minedrift, hvor minedrivere bruger ressourcer til at bring guld i cirkulation. I vores tilfælde er
+Den konstante tilføjelse af en fast mængde nye mønter kan sammenlignes med minedrift, hvor minedrivere bruger ressourcer til at bringe guld i cirkulation. I vores tilfælde er
 det CPU-tid og elektricitet, der bliver brugt.
 
 Incitamentet kan også finansieres via transaktionsgebyrer. Hvis outputværdien af en transaktion er mindre end inputværdien, er forskellen et transaktionsgebyr, der lægges til
@@ -152,7 +152,7 @@ i blokkens hash. Gamle blokke kan derefter komprimeres ved at fjerne grenene fra
 \vspace{1em}
 
 Et blokhoved uden transaktioner ville være omkring 80 bytes. Hvis vi antager, at blokke genereres hvert 10. minut, giver det 80 bytes * 6 * 24 * 365 = 4,2 MB om året. Med
-computersystemer, der som oftest sælges med 2 GB RAM i 2008, og med Moores lov der forudser en aktuel vækst på 1,2 GB om året, burde lagring ikke være et problem, selv hvis
+computersystemer, der som oftest sælges med 2 GB RAM i 2008, og med Moores lov, der forudser en aktuel vækst på 1,2 GB om året, burde lagring ikke være et problem, selv hvis
 blokhovederne skal opbevares i hukommelsen.
 
 \section{Forenklet betalingsbekræftelse}\label{sec:simplified-payment-verification}
@@ -165,7 +165,7 @@ i kæden kan han se, at et netværksknudepunkt har accepteret den, og blokke til
 \input{tikz/8-simplified-payment-verification.tikz}
 \vspace{1em}
 
-Beskæftigelsen er således pålidelig, så længe ærlige knudepunkter kontrollerer netværket, men den er mere sårbar, hvis en angriber overmander netværket. Knudepunkter i netværket
+Bekræftelsen er således pålidelig, så længe ærlige knudepunkter kontrollerer netværket, men den er mere sårbar, hvis en angriber overmander netværket. Knudepunkter i netværket
 kan bekræfte transaktioner for sig selv, men den forenklede metode kan narres af en angribers fabrikerede transaktioner, så længe angriberen fortsat kan overmande netværket.
 En strategi til at beskytte mod dette er at acceptere advarsler fra knudepunkter i netværket, når de opdager en ugyldig blok, hvilket får brugerens software til at downloade
 den fulde blok og de alarmerede transaktioner for at bekræfte uoverensstemmelsen. Virksomheder, der modtager hyppige betalinger, vil sandsynligvis stadig ønske at køre deres
@@ -184,7 +184,7 @@ Det skal bemærkes, at spredning, hvor en transaktion afhænger af flere transak
 for at udtrække en komplet separat kopi af en transaktions historie.
 
 \section{Privatliv}\label{sec:privacy} Den traditionelle bankmodel opnår et vist niveau af privatliv ved at begrænse adgangen til information til de involverede parter og den
-betroede tredje part. Kravet om at annoncere alle transaktioner offentligt udelukker denne metode, men privatliv kan stadig opretholdes ved at bryde informationsstrømmen et
+betroede tredjepart. Kravet om at annoncere alle transaktioner offentligt udelukker denne metode, men privatliv kan stadig opretholdes ved at bryde informationsstrømmen et
 andet sted: ved at holde offentlige nøgler anonyme. Offentligheden kan se, at nogen sender et beløb til en anden, men uden information, der kobler transaktionen til nogen
 specifik person. Dette ligner det informationsniveau, der frigives af børser, hvor tidspunktet for og størrelsen af individuelle handler (kendt som \textquotedbl tape\textquotedbl),
 offentliggøres, men uden at det fremgår, hvem parterne var.\\
@@ -216,8 +216,8 @@ indhenter den ærlige kæde, på følgende måde \cite{fellerintroduction}:
         & q = \text{sandsynligheden for at et angribende knudepunkt finder den næste blok} \\
         & q_z = \text{sandsynligheden for at et angribende knudepunkt indhenter kæden når den er z blokke bagud} \\
         & q_z = \left\{\begin{aligned}
-                &1 & \text{if } p \le q \\
-                &{(q / p)}^z & \text{if } p > q
+                &1 & \text{hvis } p \le q \\
+                &{(q / p)}^z & \text{hvis } p > q
                 \end{aligned}\right\}
     \end{aligned}
 \]
@@ -249,8 +249,8 @@ for, at han kan indhente det forsømte fra dette punkt:
     \sum_{k = 0}^{\infty} {
         \frac{\lambda^k e^{-\lambda}}{k!} \cdot
         \left\{\begin{aligned}
-        & {(q / p)}^{z-k} & \text{if } k \le z \\
-        &  1  & \text{if } k > z
+        & {(q / p)}^{z-k} & \text{hvis } k \le z \\
+        &  1  & \text{hvis } k > z
         \end{aligned}\right\}
     }
 \]
@@ -331,7 +331,7 @@ q=0.45      z=340
 Vi har foreslået et system til elektroniske transaktioner, der ikke bygger på tillid. Vi startede med den sædvanlige struktur, hvor mønter er skabt af digitale signaturer,
 som giver stærk kontrol over ejerskab, men er ufuldstændig uden en måde at forhindre dobbeltforbrug på. For at løse dette foreslog vi et peer-to-peer netværk, der bruger
 bevis-for-arbejde til at registrere en offentlig transaktionshistorie, der hurtigt bliver beregningsmæssigt upraktisk for en angriber at ændre, hvis ærlige knudepunkter
-kontrollerer majoriteten af beregningskraften i netværket. Netværket er gennem sin ustrukturerede enkelthed robust. Knuderne arbejder på \'en gang under begrænset koordinering.
+kontrollerer majoriteten af beregningskraften i netværket. Netværket er gennem sin ustrukturerede enkelthed robust. Knudepunkterne arbejder på \'en gang under begrænset koordinering.
 De behøver ikke at blive identificeret, da beskeder ikke dirigeres til noget bestemt sted og kun skal leveres efter bedste evne. Knudepunkter kan forlade og genindtræde i
 netværket efter behag og acceptere bevis-for-arbejde-kæden som bevis for, hvad der skete, mens de var væk. De stemmer med deres beregningskraft og udtrykker deres accept af
 gyldige blokke ved at arbejde på at forlænge blokkæden og afviser ugyldige blokke ved at nægte at arbejde på dem. Alle nødvendige regler og incitamenter kan håndhæves
